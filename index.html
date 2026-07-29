@@ -23,28 +23,35 @@
         * {
             box-sizing: border-box;
             user-select: none;
-        }
-        body, html {
             margin: 0;
             padding: 0;
+        }
+        html, body {
             width: 100%;
             height: 100%;
+            height: 100vh;
+            height: -webkit-fill-available;
             background-color: #090d16;
             color: #ffffff;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
             overflow: hidden;
+            position: relative;
         }
 
         /* کادر اسپلش اسکرین و آیکون */
         .splash-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             display: flex;
             flex-direction: column;
+            justify-content: center;
             align-items: center;
-            animation: fadeIn 0.8s ease-in-out;
+            background-color: #090d16;
+            z-index: 10;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
         }
 
         .app-icon {
@@ -81,14 +88,28 @@
             animation: spin 0.8s linear infinite;
         }
 
+        /* استایل آی‌فریم تمام‌صفحه */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* کلاس محو شدن لودینگ */
+        .splash-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
         @keyframes spin {
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
         }
 
         @keyframes pulse {
@@ -96,32 +117,41 @@
             50% { transform: scale(1.03); }
         }
     </style>
-    
-    <script>
-        // آدرس اصلی وب‌اپلیکیشن گوگل اسکریپت شما
-        const GOOGLE_APP_URL = "https://script.google.com/macros/s/AKfycbyDQLLC9juJdw3LlBA4z2xfXn8idnp5CcSaZFYrj3FRXCeC2FiiRSbWpe5UOYTzJ25C/exec";
-        
-        // نمایش لوگو به مدت ۱.۵ ثانیه جهت تجربه کاربری حرفه‌ای و سپس اتصال به برنامه
-        window.addEventListener("DOMContentLoaded", () => {
-            setTimeout(() => {
-                window.location.replace(GOOGLE_APP_URL);
-            }, 1500); // زمان نمایش لوگو (۱.۵ ثانیه)
-        });
-    </script>
 </head>
 <body>
 
-    <div class="splash-container">
-        <!-- نمایش آیکون شما -->
+    <!-- صفحه اسپلش / لودینگ -->
+    <div class="splash-container" id="splashScreen">
         <img src="icon.png" alt="لوگو برنامه" class="app-icon" onerror="this.style.display='none'">
-        
-        <!-- عنوان و توضیحات -->
         <div class="app-title">حسابداری هوشمند ساحل</div>
         <div class="app-subtitle">در حال دریافت اطلاعات و اتصال...</div>
-        
-        <!-- لودر زیر لوگو -->
         <div class="spinner"></div>
     </div>
+
+    <!-- فریم تمام‌صفحه بدون قابلیت خروج یا ریدایرکت به گوگل -->
+    <iframe 
+        id="appIframe"
+        src="https://script.google.com/macros/s/AKfycbyDQLLC9juJdw3LlBA4z2xfXn8idnp5CcSaZFYrj3FRXCeC2FiiRSbWpe5UOYTzJ25C/exec" 
+        allow="fullscreen; camera; microphone"
+        sandbox="allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts">
+    </iframe>
+
+    <script>
+        // حذف صفحه لودینگ پس از ۲ ثانیه یا پس از لود کامل فریم
+        const splash = document.getElementById('splashScreen');
+        
+        function hideSplash() {
+            splash.classList.add('splash-hidden');
+        }
+
+        // اگر لود تمام شد، صفحه لودینگ محو می‌شود
+        document.getElementById('appIframe').addEventListener('load', () => {
+            setTimeout(hideSplash, 1000); // 1 ثانیه مکث برای نرم‌تر شدن
+        });
+
+        // پشتیبان: اگر لود طول کشید حداکثر بعد از ۳ ثانیه لودینگ حذف شود
+        setTimeout(hideSplash, 3000);
+    </script>
 
 </body>
 </html>
