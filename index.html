@@ -1,1 +1,58 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>حسابداری هوشمند ساحل</title>
+    
+    <!-- تنظیمات اجرای تمام‌صفحه روی گوشی (PWA) -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="حسابداری ساحل">
+    <meta name="theme-color" content="#090d16">
+
+    <style>
+        * { box-sizing: border-box; }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #090d16;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .loader {
+            border: 4px solid #1e293b;
+            border-top: 4px solid #f59e0b;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            animation: spin 0.9s linear infinite;
+            margin-bottom: 15px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    
+    <script>
+        // لینک اصلی وب‌اپلیکیشن گوگل اسکریپت شما
+        const GOOGLE_APP_URL = "https://script.google.com/macros/s/AKfycbxu9d0Yt3ydIcRzxxivnhSimo2SJp3VHr0ffzHJHANAj9qW1caiSGLNYVRNuMtH3rl0/exec";
+        
+        // انتقال آنی کاربر به برنامه
+        window.location.replace(GOOGLE_APP_URL);
+    </script>
+</head>
+<body>
+    <div class="loader"></div>
+    <p style="margin: 0; font-size: 0.95rem; color: #cbd5e1;">در حال اتصال به حسابداری ساحل...</p>
+</body>
+</html>
